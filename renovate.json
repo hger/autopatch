@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/^manifests/.+\\.ya?ml$/"
+    ]
+  },
+  "hostRules": [
+    {
+      "matchHost": "dp.apps.rancher.io",
+      "username": "{{ secrets.APPCO_SA_USERNAME }}",
+      "password": "{{ secrets.APPCO_SA_SECRET }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["dp.apps.rancher.io/containers/**"],
+      "automerge": false
+    }
+  ]
+}

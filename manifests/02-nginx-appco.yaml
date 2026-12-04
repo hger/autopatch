@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-appco
+  namespace: hhg-demo
+  labels:
+    workload.user.cattle.io/workloadselector: apps.deployment-hhg-demo-nginx-appco
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      workload.user.cattle.io/workloadselector: apps.deployment-hhg-demo-nginx-appco
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        workload.user.cattle.io/workloadselector: apps.deployment-hhg-demo-nginx-appco
+    spec:
+      imagePullSecrets:
+        - name: appco
+      containers:
+        - name: container-0
+          image: dp.apps.rancher.io/containers/nginx:1.31.2
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
