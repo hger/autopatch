@@ -10,11 +10,6 @@ spec:
   selector:
     matchLabels:
       workload.user.cattle.io/workloadselector: apps.deployment-hhg-demo-nginx-appco
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
   template:
     metadata:
       labels:
@@ -26,11 +21,19 @@ spec:
         - name: container-0
           image: dp.apps.rancher.io/containers/nginx:1.31.2
           imagePullPolicy: Always
-          securityContext:
-            allowPrivilegeEscalation: false
-            privileged: false
-            readOnlyRootFilesystem: false
-            runAsNonRoot: false
-      securityContext:
-        seccompProfile:
-          type: RuntimeDefault
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: nginx-site
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+            - name: nginx-site
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+            - name: nginx-site
+              mountPath: /usr/share/nginx/html/backup/.env
+              subPath: secret.env
+      volumes:
+        - name: nginx-site
+          configMap:
+            name: nginx-demo-site

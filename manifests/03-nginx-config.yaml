@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-demo-site
+  namespace: hhg-demo
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+
+        # Intentionally exposed misconfiguration for Hadrian to verify
+        location /backup/ {
+            alias /usr/share/nginx/html/backup/;
+            autoindex on;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head><title>HHG Portal</title></head>
+    <body><h1>HHG Demo Application</h1><p>Status: Online</p></body>
+    </html>
+  secret.env: |
+    DB_HOST=prod-db.internal
+    API_KEY=hhg_demo_exposed_secret_key_2026
