@@ -3,9 +3,14 @@
   "extends": [
     "config:recommended"
   ],
+  "prCreation": "immediate",
+  "prConcurrentLimit": 10,
+  "ignoreManagers": [
+    "github-actions"
+  ],
   "kubernetes": {
     "managerFilePatterns": [
-      "/^manifests/.+\\.ya?ml$/"
+      "/(^|/)manifests/.+\\.ya?ml$/"
     ]
   },
   "hostRules": [
@@ -19,6 +24,7 @@
     {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["dp.apps.rancher.io/containers/**"],
+      "minimumReleaseAge": null,
       "automerge": false
     }
   ]
