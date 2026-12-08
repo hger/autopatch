@@ -8,24 +8,27 @@ data:
     server {
         listen 80;
         server_name _;
+        server_tokens off;
 
         location / {
             root /usr/share/nginx/html;
             index index.html;
         }
-
-        # Intentionally exposed misconfiguration for Hadrian to verify
-        location /backup/ {
-            alias /usr/share/nginx/html/backup/;
-            autoindex on;
-        }
     }
   index.html: |
     <!DOCTYPE html>
     <html>
-    <head><title>HHG Portal</title></head>
-    <body><h1>HHG Demo Application</h1><p>Status: Online</p></body>
+    <head><title>HHG Search Portal</title></head>
+    <body>
+      <h1>HHG Portal Search</h1>
+      <div id="result"></div>
+      <script>
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          // Safe sink: renders user input as plain text instead of executable HTML
+          document.getElementById('result').textContent = "Search results for: " + q;
+        }
+      </script>
+    </body>
     </html>
-  secret.env: |
-    DB_HOST=prod-db.internal
-    API_KEY=hhg_demo_exposed_secret_key_2026

@@ -14,12 +14,14 @@ spec:
     metadata:
       labels:
         workload.user.cattle.io/workloadselector: apps.deployment-hhg-demo-nginx-appco
+      annotations:
+        demo.hhg/config-rev: "2"
     spec:
       imagePullSecrets:
         - name: appco
       containers:
         - name: container-0
-          image: dp.apps.rancher.io/containers/nginx:1.31.2
+          image: dp.apps.rancher.io/containers/nginx:1.31.10
           imagePullPolicy: Always
           ports:
             - containerPort: 80
@@ -30,9 +32,6 @@ spec:
             - name: nginx-site
               mountPath: /usr/share/nginx/html/index.html
               subPath: index.html
-            - name: nginx-site
-              mountPath: /usr/share/nginx/html/backup/.env
-              subPath: secret.env
       volumes:
         - name: nginx-site
           configMap:
