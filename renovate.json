@@ -5,8 +5,8 @@
   ],
   "prCreation": "immediate",
   "prConcurrentLimit": 10,
-  "ignoreManagers": [
-    "github-actions"
+  "enabledManagers": [
+    "kubernetes"
   ],
   "kubernetes": {
     "managerFilePatterns": [
